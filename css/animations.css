@@ -1,0 +1,594 @@
+/* =========================================================
+   TACHYCARDIE CHALLENGE — Mouvements & micro-interactions
+   ========================================================= */
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes revealVisual {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.reveal-item {
+  opacity: 0;
+  animation: revealUp 0.9s var(--ease-out) both;
+}
+
+.reveal-visual {
+  opacity: 0;
+  animation: revealVisual 1.15s 0.32s var(--ease-out) both;
+}
+
+.welcome-copy .reveal-item:nth-child(1) {
+  animation-delay: 0.04s;
+}
+
+.welcome-copy .reveal-item:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.welcome-copy .reveal-item:nth-child(3) {
+  animation-delay: 0.23s;
+}
+
+.welcome-copy .reveal-item:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.welcome-copy .reveal-item:nth-child(5) {
+  animation-delay: 0.38s;
+}
+
+.welcome-copy .reveal-item:nth-child(6) {
+  animation-delay: 0.47s;
+}
+
+.welcome-copy .reveal-item:nth-child(7) {
+  animation-delay: 0.55s;
+}
+
+.welcome-footer.reveal-item {
+  animation-delay: 0.68s;
+}
+
+@keyframes livePulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.7);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes btnSheen {
+  0%,
+  55% {
+    left: -42%;
+    opacity: 0;
+  }
+  62% {
+    opacity: 0.85;
+  }
+  78% {
+    left: 115%;
+    opacity: 0;
+  }
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+@keyframes monitorFloat {
+  0%,
+  100% {
+    transform: perspective(1200px) rotateY(-3deg) rotateX(1.5deg)
+      translateY(0);
+  }
+  50% {
+    transform: perspective(1200px) rotateY(-2deg) rotateX(1deg)
+      translateY(-8px);
+  }
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heartRing {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  8% {
+    transform: scale(1.08);
+  }
+  16% {
+    transform: scale(1);
+  }
+  24% {
+    transform: scale(1.045);
+  }
+  32% {
+    transform: scale(1);
+  }
+}
+
+@keyframes waveBar {
+  from {
+    transform: scaleY(0.28);
+    opacity: 0.42;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ecgDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ecgFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1260;
+  }
+}
+
+@keyframes ecgBackdrop {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: 1100px;
+  }
+}
+
+@keyframes ecgScan {
+  from {
+    left: -18%;
+  }
+  to {
+    left: 108%;
+  }
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes footerPulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scaleY(0.55);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes marqueeLight {
+  0%,
+  100% {
+    background: rgba(200, 16, 46, 0.18);
+    box-shadow: 0 0 4px rgba(200, 16, 46, 0.08);
+  }
+  50% {
+    background: rgba(200, 16, 46, 0.62);
+    box-shadow: 0 0 10px rgba(200, 16, 46, 0.3);
+  }
+}
+
+@keyframes notchPulse {
+  from {
+    box-shadow: 0 0 10px rgba(200, 16, 46, 0.2);
+  }
+  to {
+    box-shadow: 0 0 26px rgba(200, 16, 46, 0.42);
+  }
+}
+
+@keyframes statusBlink {
+  from {
+    opacity: 0.32;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spinIcon {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tileIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes resultIn {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.9);
+    filter: blur(9px);
+  }
+  65% {
+    transform: translateY(-4px) scale(1.012);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes raysSpin {
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@keyframes questionIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+    filter: blur(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes feedbackIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes feedbackTilt {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-4px) rotate(-0.25deg);
+  }
+  50% {
+    transform: translateX(3px) rotate(0.18deg);
+  }
+  75% {
+    transform: translateX(-2px) rotate(-0.08deg);
+  }
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+  }
+  to {
+    stroke-dasharray: 80;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes confirmIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.slot-machine.is-impact {
+  animation: machineImpact 0.65s var(--ease-out) both;
+}
+
+@keyframes machineImpact {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  18% {
+    transform: translateY(3px) scale(0.994);
+  }
+  38% {
+    transform: translateY(-4px) scale(1.003);
+  }
+  62% {
+    transform: translateY(1px) scale(0.999);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reel-item.is-winner {
+  animation: winnerGlow 1.2s 0.15s ease-out both;
+}
+
+@keyframes winnerGlow {
+  0% {
+    opacity: 0.35;
+    filter: blur(4px);
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+.result-card .result-name {
+  animation: nameReveal 1s 0.18s var(--ease-out) both;
+}
+
+@keyframes nameReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.2em;
+    filter: blur(9px);
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.045em;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.completion-orbit {
+  animation: completionAppear 0.9s 0.1s var(--ease-spring) both;
+}
+
+@keyframes completionAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(-35deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.completion-spark {
+  animation: sparkle 2.8s ease-in-out infinite;
+}
+
+.completion-spark--two {
+  animation-delay: 0.8s;
+}
+
+.completion-spark--three {
+  animation-delay: 1.5s;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.final-container > .final-eyebrow {
+  animation: revealUp 0.7s 0.24s var(--ease-out) both;
+}
+
+.final-container h2 {
+  animation: revealUp 0.8s 0.3s var(--ease-out) both;
+}
+
+.final-subtitle {
+  animation: revealUp 0.8s 0.36s var(--ease-out) both;
+}
+
+.final-reason {
+  animation: revealUp 0.8s 0.4s var(--ease-out) both;
+}
+
+.final-stats {
+  animation: revealUp 0.85s 0.44s var(--ease-out) both;
+}
+
+.final-lists {
+  animation: revealUp 0.85s 0.52s var(--ease-out) both;
+}
+
+.final-container .btn-restart {
+  animation: revealUp 0.8s 0.6s var(--ease-out) both;
+}
+
+.final-footnote {
+  animation: revealUp 0.8s 0.66s var(--ease-out) both;
+}
+
+.question-card {
+  animation:
+    questionIn 0.6s var(--ease-out) both,
+    cardGlow 5s 0.7s ease-in-out infinite;
+}
+
+@keyframes cardGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 45px 120px rgba(74, 26, 36, 0.18),
+      inset 0 1px rgba(255, 255, 255, 0.95),
+      0 0 0 rgba(200, 16, 46, 0);
+  }
+  50% {
+    box-shadow:
+      0 45px 120px rgba(74, 26, 36, 0.2),
+      inset 0 1px rgba(255, 255, 255, 0.98),
+      0 0 42px rgba(200, 16, 46, 0.06);
+  }
+}
+
+.answer-option.is-selected {
+  animation: answerSelect 0.38s var(--ease-spring) both;
+}
+
+@keyframes answerSelect {
+  0% {
+    transform: scale(1);
+  }
+  48% {
+    transform: scale(1.012);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.question-tile:hover {
+  transform: perspective(700px) translateY(-5px)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+.question-tile.is-used:hover {
+  transform: none;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal-item,
+  .reveal-visual {
+    opacity: 1;
+  }
+
+  .monitor-shell,
+  .floating-card,
+  .question-card {
+    animation: none !important;
+    transform: none;
+  }
+
+  .btn-spark,
+  .draw-btn-sheen {
+    display: none;
+  }
+}

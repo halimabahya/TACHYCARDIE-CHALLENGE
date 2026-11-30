@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tachycardie Challenge — quiz interactif de cardiologie pour les élèves aide-soignant(e)s de l'ELOSIG."
+    />
+    <meta name="theme-color" content="#fbf7f7" />
+    <title>TACHYCARDIE CHALLENGE — ELOSIG</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/confetti.js"></script>
+    <script defer src="js/ambient.js"></script>
+    <script defer src="js/draw-machine.js"></script>
+    <script defer src="js/quiz.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="M8 5.5v13l10-6.5-10-6.5Z" />
+      </symbol>
+      <symbol id="icon-volume" viewBox="0 0 24 24">
+        <path d="M11 5 6.5 8.5H3v7h3.5L11 19V5Z" />
+        <path d="M15 8.7a4.5 4.5 0 0 1 0 6.6M17.7 6a8 8 0 0 1 0 12" />
+      </symbol>
+      <symbol id="icon-muted" viewBox="0 0 24 24">
+        <path d="M11 5 6.5 8.5H3v7h3.5L11 19V5Z" />
+        <path d="m16 9 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="icon-expand" viewBox="0 0 24 24">
+        <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+      </symbol>
+      <symbol id="icon-compress" viewBox="0 0 24 24">
+        <path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5" />
+      </symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+      <symbol id="icon-rotate" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+        <path d="M20 4v7h-7" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m4.5 12 5 5L20 6.5" />
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="M12 2.5 13.8 9l5.7 3-5.7 3-1.8 6.5L10.2 15 4.5 12l5.7-3L12 2.5Z" />
+      </symbol>
+      <symbol id="icon-trophy" viewBox="0 0 24 24">
+        <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
+        <path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6" />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="M10.3 3.6 2.4 17.3A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.7L13.7 3.6a2 2 0 0 0-3.4 0Z" />
+        <path d="M12 9v4M12 17h.01" />
+      </symbol>
+      <symbol id="icon-user-check" viewBox="0 0 24 24">
+        <circle cx="9" cy="7" r="4" />
+        <path d="M2 21v-2a4 4 0 0 1 4-4h5M16 11l2 2 4-4" />
+      </symbol>
+      <symbol id="icon-user-x" viewBox="0 0 24 24">
+        <circle cx="9" cy="7" r="4" />
+        <path d="M2 21v-2a4 4 0 0 1 4-4h5m4-4 4 4m0-4-4 4" />
+      </symbol>
+      <symbol id="icon-list" viewBox="0 0 24 24">
+        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+      </symbol>
+    </svg>
+
+    <div class="scene" aria-hidden="true">
+      <div class="scene-glow scene-glow--teal"></div>
+      <div class="scene-glow scene-glow--violet"></div>
+      <div class="scene-grid"></div>
+      <div class="scene-noise"></div>
+      <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+    </div>
+
+    <div class="app-shell" id="appShell">
+      <header class="topbar" id="topbar">
+        <div class="brand-lockup" aria-label="ELOSIG — Tachycardie Challenge">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 24">
+              <path d="M0 12h7l2.5-6 4 14L18 4l3 12 2-4h13" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>ELOSIG</strong>
+            <span>TACHYCARDIE CHALLENGE</span>
+          </span>
+        </div>
+
+        <div class="global-progress" id="globalProgress" hidden>
+          <span class="global-progress-item">
+            <strong id="globalParticipants">0</strong>
+            <span>participants</span>
+          </span>
+          <span class="global-progress-dot"></span>
+          <span class="global-progress-item">
+            <strong id="globalAbsents">0</strong>
+            <span>absents</span>
+          </span>
+          <span class="global-progress-dot"></span>
+          <span class="global-progress-item">
+            <strong id="globalQuestions">0/29</strong>
+            <span>questions</span>
+          </span>
+        </div>
+
+        <nav class="topbar-actions" aria-label="Contrôles de présentation">
+          <button
+            class="icon-btn"
+            id="soundToggle"
+            type="button"
+            aria-label="Couper le son"
+            aria-pressed="true"
+            title="Activer / couper le son"
+          >
+            <svg class="icon" data-sound-on aria-hidden="true">
+              <use href="#icon-volume"></use>
+            </svg>
+            <svg class="icon" data-sound-off aria-hidden="true" hidden>
+              <use href="#icon-muted"></use>
+            </svg>
+          </button>
+          <button
+            class="icon-btn icon-btn--session"
+            id="sessionToggle"
+            type="button"
+            aria-label="Ouvrir le bilan de session"
+            title="Bilan de session"
+          >
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-users"></use>
+            </svg>
+            <span class="icon-btn-label">Session</span>
+          </button>
+          <button
+            class="icon-btn"
+            id="fullscreenToggle"
+            type="button"
+            aria-label="Passer en plein écran"
+            title="Plein écran"
+          >
+            <svg class="icon" data-fullscreen-on aria-hidden="true">
+              <use href="#icon-expand"></use>
+            </svg>
+            <svg class="icon" data-fullscreen-off aria-hidden="true" hidden>
+              <use href="#icon-compress"></use>
+            </svg>
+          </button>
+          <button
+            class="icon-btn icon-btn--danger"
+            id="resetTopBtn"
+            type="button"
+            aria-label="Réinitialiser la session"
+            title="Réinitialiser la session"
+            hidden
+          >
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-rotate"></use>
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <main class="app-main">
+        <!-- ÉCRAN 1 — ACCUEIL -->
+        <section
+          class="screen welcome-screen is-active"
+          id="screen-welcome"
+          aria-labelledby="welcomeTitle"
+        >
+          <div class="welcome-layout">
+            <div class="welcome-copy">
+              <div class="eyebrow welcome-eyebrow reveal-item">
+                <span class="live-dot"></span>
+                MODULE CARDIOLOGIE · QUIZ INTERACTIF
+              </div>
+              <h1 class="welcome-title reveal-item" id="welcomeTitle">
+                <span class="welcome-title-main">TACHYCARDIE</span>
+                <span class="welcome-title-accent">CHALLENGE</span>
+              </h1>
+              <p class="welcome-subtitle reveal-item">
+                Quand le cœur bat trop vite...
+              </p>
+              <p class="welcome-description reveal-item">
+                Un défi live pour observer, écouter et comprendre. Tirage au
+                sort, 29 questions et une correction bilingue pour toute la
+                classe.
+              </p>
+
+              <div class="welcome-actions reveal-item">
+                <button class="btn btn-primary btn-hero" id="startBtn" type="button">
+                  <span class="btn-spark" aria-hidden="true"></span>
+                  <span>COMMENCER LE CHALLENGE</span>
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-arrow"></use>
+                  </svg>
+                </button>
+                <div class="welcome-keynote">
+                  <span class="keynote-dot"></span>
+                  <span>Prêt pour la présentation live</span>
+                </div>
+              </div>
+
+              <div class="welcome-meta reveal-item">
+                <span><strong>29</strong> étudiants</span>
+                <span class="meta-separator"></span>
+                <span><strong>29</strong> questions</span>
+                <span class="meta-separator"></span>
+                <span>Correction <strong>FR / AR</strong></span>
+              </div>
+
+              <div class="welcome-branding reveal-item">
+                <div class="branding-school">
+                  <span class="branding-elosig">ELOSIG</span>
+                  <span class="branding-divider">|</span>
+                  <span>FORMATION D'AIDE-SOIGNANT(E)</span>
+                </div>
+                <span class="branding-year">Année 2026–2027</span>
+              </div>
+            </div>
+
+            <div class="welcome-visual reveal-visual" aria-hidden="true">
+              <div class="orbit orbit--one"></div>
+              <div class="orbit orbit--two"></div>
+              <div class="monitor-shell">
+                <div class="monitor-head">
+                  <div class="monitor-live">
+                    <span class="live-dot"></span>
+                    RYTHME SINUSAL
+                  </div>
+                  <span class="monitor-code">ELOSIG · LIVE</span>
+                </div>
+
+                <div class="monitor-heart">
+                  <div class="heart-pulse">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <use href="#icon-heart"></use>
+                    </svg>
+                  </div>
+                  <div class="bpm-block">
+                    <span class="bpm-value" id="heroBpm">88</span>
+                    <span class="bpm-unit">BPM</span>
+                    <span class="bpm-caption">rythme de la classe</span>
+                  </div>
+                  <div class="monitor-waves">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="ecg-panel">
+                  <svg
+                    class="ecg-svg"
+                    viewBox="0 0 600 130"
+                    preserveAspectRatio="none"
+                  >
+                    <defs>
+                      <linearGradient id="ecgGradient" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#43e8d1" stop-opacity="0.12" />
+                        <stop offset="0.45" stop-color="#43e8d1" />
+                        <stop offset="0.75" stop-color="#67a2ff" />
+                        <stop offset="1" stop-color="#9a7bff" stop-opacity="0.3" />
+                      </linearGradient>
+                      <filter id="ecgGlow" x="-20%" y="-80%" width="140%" height="260%">
+                        <feGaussianBlur stdDeviation="3" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+                    <path
+                      class="ecg-grid-line"
+                      d="M0 33h600M0 65h600M0 97h600"
+                    />
+                    <path
+                      class="ecg-trace ecg-trace--ghost"
+                      d="M0 70h55l8-4 7 9 9-41 13 74 13-48 8 10h52l12-8 8 8h48l10-36 11 67 10-42 7 11h55l13-9 10 9h49l10-40 12 69 11-42 8 13h54l13-8 9 8h49l10-33 12 66 10-44 8 11h58"
+                    />
+                    <path
+                      class="ecg-trace ecg-trace--live"
+                      d="M0 70h55l8-4 7 9 9-41 13 74 13-48 8 10h52l12-8 8 8h48l10-36 11 67 10-42 7 11h55l13-9 10 9h49l10-40 12 69 11-42 8 13h54l13-8 9 8h49l10-33 12 66 10-44 8 11h58"
+                      filter="url(#ecgGlow)"
+                    />
+                    <circle class="ecg-pulse-dot" r="3.5" fill="#9ffff0">
+                      <animateMotion
+                        dur="5.2s"
+                        repeatCount="indefinite"
+                        path="M0 70h55l8-4 7 9 9-41 13 74 13-48 8 10h52l12-8 8 8h48l10-36 11 67 10-42 7 11h55l13-9 10 9h49l10-40 12 69 11-42 8 13h54l13-8 9 8h49l10-33 12 66 10-44 8 11h58"
+                      />
+                    </circle>
+                  </svg>
+                  <div class="ecg-scanline"></div>
+                </div>
+
+                <div class="monitor-footer">
+                  <div>
+                    <span class="monitor-label">FRÉQUENCE CARDIAQUE</span>
+                    <strong>60 — 100 <small>bpm</small></strong>
+                  </div>
+                  <div class="monitor-bars">
+                    <span style="--bar: 44%"></span>
+                    <span style="--bar: 67%"></span>
+                    <span style="--bar: 53%"></span>
+                    <span style="--bar: 82%"></span>
+                    <span style="--bar: 62%"></span>
+                    <span style="--bar: 91%"></span>
+                    <span style="--bar: 58%"></span>
+                    <span style="--bar: 73%"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="floating-card floating-card--questions">
+                <span class="floating-icon">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <use href="#icon-spark"></use>
+                  </svg>
+                </span>
+                <span><strong>29</strong><small>questions</small></span>
+              </div>
+
+              <div class="floating-card floating-card--draw">
+                <span class="floating-icon floating-icon--violet">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <use href="#icon-users"></use>
+                  </svg>
+                </span>
+                <span><strong>29</strong><small>élèves</small></span>
+              </div>
+
+              <div class="monitor-caption">
+                <span class="caption-line"></span>
+                <span>UN SEUL OBJECTIF · APPRENDRE ENSEMBLE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="welcome-footer reveal-item">
+            <span>ELOSIG · PÉDAGOGIE INTERACTIVE</span>
+            <span class="footer-pulse">
+              <i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span>2026 — 2027</span>
+          </div>
+        </section>
+
+        <!-- ÉCRAN 2 — TIRAGE AU SORT -->
+        <section
+          class="screen draw-screen"
+          id="screen-draw"
+          aria-labelledby="drawTitle"
+          hidden
+        >
+          <div class="screen-container draw-container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <div class="eyebrow">
+                  <span class="eyebrow-index">01</span>
+                  LE TIRAGE AU SORT
+                </div>
+                <h2 id="drawTitle">À QUI LE TOUR ?</h2>
+                <p>
+                  La machine sélectionne un élève parmi les participants
+                  disponibles. Chaque nom ne peut sortir qu'une seule fois.
+                </p>
+              </div>
+              <div class="draw-metrics" aria-label="État de la session">
+                <div class="metric-card">
+                  <span class="metric-value" id="drawRemaining">29</span>
+                  <span class="metric-label">élèves restants</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value" id="drawParticipants">0</span>
+                  <span class="metric-label">participants</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value" id="drawQuestions">0/29</span>
+                  <span class="metric-label">questions</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="slot-stage">
+              <div class="slot-halo" aria-hidden="true"></div>
+              <div class="slot-machine" id="slotMachine">
+                <div class="slot-marquee">
+                  <span class="marquee-label">ELOSIG SELECT</span>
+                  <span class="marquee-lights" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="marquee-label marquee-label--right">LIVE DRAW</span>
+                </div>
+
+                <div class="reel-frame">
+                  <div class="reel-rail reel-rail--left" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div
+                    class="reel-window"
+                    data-reel-window
+                    aria-label="Rouleau des noms"
+                  >
+                    <div class="reel-track" data-reel-track aria-hidden="true"></div>
+                    <div class="reel-center-band" aria-hidden="true">
+                      <span class="center-notch center-notch--left"></span>
+                      <span class="center-line"></span>
+                      <span class="center-notch center-notch--right"></span>
+                    </div>
+                    <div class="reel-fade reel-fade--top" aria-hidden="true"></div>
+                    <div class="reel-fade reel-fade--bottom" aria-hidden="true"></div>
+                    <div class="reel-idle" data-reel-idle aria-hidden="true">
+                      <span class="reel-idle-mark">?</span>
+                      <span class="reel-idle-text">PRÊT POUR LE TIRAGE</span>
+                    </div>
+                  </div>
+                  <div class="reel-rail reel-rail--right" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="slot-footer">
+                  <span class="slot-status">
+                    <i class="status-dot"></i>
+                    <span data-reel-status>PRÊT POUR LE TIRAGE</span>
+                  </span>
+                  <span class="slot-pool" data-reel-pool>29 élèves disponibles</span>
+                </div>
+              </div>
+
+              <div class="draw-controls">
+                <button class="btn btn-primary draw-btn" id="drawBtn" type="button">
+                  <span class="draw-btn-sheen" aria-hidden="true"></span>
+                  <span class="draw-btn-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <use href="#icon-spark"></use>
+                    </svg>
+                  </span>
+                  <span class="draw-btn-label">LANCER LE TIRAGE</span>
+                  <span class="draw-btn-arrow" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <use href="#icon-arrow"></use>
+                    </svg>
+                  </span>
+                </button>
+                <p class="draw-hint">
+                  <span class="hint-key">ESPACE</span>
+                  pour lancer · un élève absent ne consomme pas de question
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ÉCRAN 3 — CHOIX DE LA QUESTION -->
+        <section
+          class="screen questions-screen"
+          id="screen-questions"
+          aria-labelledby="questionsTitle"
+          hidden
+        >
+          <div class="screen-container questions-container">
+            <div class="questions-head">
+              <div class="section-head-copy">
+                <div class="eyebrow">
+                  <span class="eyebrow-index">02</span>
+                  CHOIX DE LA QUESTION
+                </div>
+                <h2 id="questionsTitle">
+                  C'EST À TON TOUR,
+                  <span class="student-name-highlight" id="questionStudentName"
+                    >—</span
+                  >
+                  !
+                </h2>
+                <p>Choisis une question et relève le défi !</p>
+              </div>
+
+              <div class="question-progress-card">
+                <div class="question-progress-top">
+                  <span>PROGRESSION DES QUESTIONS</span>
+                  <strong id="questionProgressLabel">0 / 29</strong>
+                </div>
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  aria-label="Questions utilisées"
+                  aria-valuemin="0"
+                  aria-valuemax="29"
+                  aria-valuenow="0"
+                  id="questionProgressBar"
+                >
+                  <span id="questionProgressFill"></span>
+                </div>
+                <div class="question-progress-meta">
+                  <span><i class="legend-dot legend-dot--available"></i>Disponible</span>
+                  <span><i class="legend-dot legend-dot--used"></i>Déjà utilisée</span>
+                  <span class="progress-remaining"
+                    ><strong id="questionRemaining">29</strong> restantes</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="question-grid-wrap">
+              <div class="question-grid-glow" aria-hidden="true"></div>
+              <div
+                class="question-grid"
+                id="questionGrid"
+                aria-label="Questions disponibles"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ÉCRAN 6 — FINAL -->
+        <section
+          class="screen final-screen"
+          id="screen-final"
+          aria-labelledby="finalTitle"
+          hidden
+        >
+          <div class="screen-container final-container">
+            <div class="completion-orbit" aria-hidden="true">
+              <svg viewBox="0 0 180 180">
+                <circle class="completion-track" cx="90" cy="90" r="76" />
+                <circle class="completion-value" cx="90" cy="90" r="76" />
+                <circle class="completion-track completion-track--inner" cx="90" cy="90" r="64" />
+              </svg>
+              <span class="completion-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <use href="#icon-check"></use>
+                </svg>
+              </span>
+              <span class="completion-spark completion-spark--one"></span>
+              <span class="completion-spark completion-spark--two"></span>
+              <span class="completion-spark completion-spark--three"></span>
+            </div>
+
+            <div class="eyebrow final-eyebrow">CHALLENGE TERMINÉ</div>
+            <h2 id="finalTitle">BRAVO À TOUTE LA CLASSE !</h2>
+            <p class="final-subtitle">
+              Merci pour votre participation au TACHYCARDIE CHALLENGE.
+            </p>
+            <p class="final-reason" id="finalReason"></p>
+
+            <div class="final-stats">
+              <div class="final-stat">
+                <span class="final-stat-icon final-stat-icon--teal">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <use href="#icon-user-check"></use>
+                  </svg>
+                </span>
+                <strong id="finalParticipants">0</strong>
+                <span>élèves participants</span>
+              </div>
+              <div class="final-stat">
+                <span class="final-stat-icon final-stat-icon--blue">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <use href="#icon-spark"></use>
+                  </svg>
+                </span>
+                <strong id="finalQuestions">0</strong>
+                <span>questions répondues</span>
+              </div>
+              <div class="final-stat">
+                <span class="final-stat-icon final-stat-icon--violet">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <use href="#icon-user-x"></use>
+                  </svg>
+                </span>
+                <strong id="finalAbsents">0</strong>
+                <span>élèves absents</span>
+              </div>
+            </div>
+
+            <div class="final-lists">
+              <div class="final-list-panel">
+                <div class="final-list-head">
+                  <span class="list-badge list-badge--success">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <use href="#icon-check"></use>
+                    </svg>
+                  </span>
+                  <h3>Participants</h3>
+                  <span id="finalParticipantsCount">0</span>
+                </div>
+                <div class="name-chips" id="finalParticipantsList"></div>
+              </div>
+              <div class="final-list-panel final-list-panel--absent">
+                <div class="final-list-head">
+                  <span class="list-badge list-badge--muted">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <use href="#icon-user-x"></use>
+                    </svg>
+                  </span>
+                  <h3>Absents</h3>
+                  <span id="finalAbsentsCount">0</span>
+                </div>
+                <div class="name-chips name-chips--absent" id="finalAbsentsList"></div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-restart" id="restartBtn" type="button">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-rotate"></use>
+              </svg>
+              <span>RECOMMENCER LE CHALLENGE</span>
+            </button>
+            <p class="final-footnote">
+              Les statistiques ne comptabilisent que les élèves réellement
+              participants.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- PANNEAU DE RÉSULTAT DU TIRAGE -->
+    <div
+      class="modal result-modal"
+      id="resultModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resultKicker"
+      hidden
+    >
+      <div class="modal-backdrop"></div>
+      <div class="result-card" id="resultCard">
+        <div class="result-rays" aria-hidden="true"></div>
+        <div class="result-topline">
+          <span class="result-kicker" id="resultKicker">
+            <span class="live-dot"></span>
+            LE HASARD A PARLÉ
+          </span>
+          <span class="result-index" id="resultIndex">01 / 29</span>
+        </div>
+
+        <div class="result-name-wrap">
+          <span class="result-name-label">ÉLÈVE SÉLECTIONNÉ(E)</span>
+          <div class="result-name" id="resultName">—</div>
+          <div class="result-underline"></div>
+        </div>
+
+        <h3 class="result-title">BRAVO ! C'EST TON TOUR !</h3>
+        <p class="result-subtitle">
+          Confirme ta présence pour choisir une question. Si tu es absent(e),
+          le tirage reprendra immédiatement avec les autres élèves.
+        </p>
+
+        <div class="result-actions">
+          <button class="btn btn-success btn-present" id="presentBtn" type="button">
+            <span class="btn-icon-ring" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <use href="#icon-check"></use>
+              </svg>
+            </span>
+            <span class="result-action-copy">
+              <strong>VAS-Y !</strong>
+              <small>Je suis présent(e)</small>
+            </span>
+            <svg class="icon result-action-arrow" aria-hidden="true">
+              <use href="#icon-arrow"></use>
+            </svg>
+          </button>
+
+          <button class="btn btn-absent btn-xl" id="absentBtn" type="button">
+            <span class="btn-icon-ring" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <use href="#icon-user-x"></use>
+              </svg>
+            </span>
+            <span class="result-action-copy">
+              <strong>ABSENT(E)</strong>
+              <small>Retirer du tirage</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="result-footer">
+          <span>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-users"></use>
+            </svg>
+            <strong id="resultRemaining">28</strong> élèves encore disponibles
+          </span>
+          <span>Le nom sort du tirage après confirmation.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUESTION -->
+    <div
+      class="modal question-modal"
+      id="questionModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="questionFr"
+      hidden
+    >
+      <div class="modal-backdrop"></div>
+      <article class="question-card" id="questionCard">
+        <div class="card-ambient" aria-hidden="true"></div>
+        <header class="question-card-head">
+          <div class="question-kicker">
+            <span>QUESTION</span>
+            <strong id="questionNumber">01 / 29</strong>
+          </div>
+          <span class="question-chip">
+            <span class="chip-dot"></span>
+            CARDIOLOGIE
+          </span>
+        </header>
+
+        <div class="question-copy">
+          <h2 id="questionFr"></h2>
+          <p class="question-arabic" id="questionAr" lang="ar" dir="rtl"></p>
+        </div>
+
+        <div class="answer-list" id="answerList" role="group" aria-label="Réponses possibles"></div>
+
+        <footer class="question-card-footer">
+          <div class="answer-hint-wrap">
+            <span class="answer-hint-dot"></span>
+            <p id="answerHint">Sélectionne une réponse pour continuer.</p>
+          </div>
+          <button class="btn btn-primary validate-btn" id="validateBtn" type="button" disabled>
+            <span>VALIDER MA RÉPONSE</span>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-arrow"></use>
+            </svg>
+          </button>
+        </footer>
+      </article>
+    </div>
+
+    <!-- CORRECTION -->
+    <div
+      class="modal feedback-modal"
+      id="feedbackModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="feedbackTitle"
+      hidden
+    >
+      <div class="modal-backdrop"></div>
+      <article class="feedback-card" id="feedbackCard">
+        <div class="feedback-glow" aria-hidden="true"></div>
+        <header class="feedback-head">
+          <div class="feedback-icon" id="feedbackIcon" aria-hidden="true"></div>
+          <div class="feedback-heading">
+            <span class="feedback-kicker">
+              CORRECTION · <span id="feedbackStudent">—</span>
+            </span>
+            <h2 id="feedbackTitle">EXCELLENTE RÉPONSE !</h2>
+            <p id="feedbackSubtitle">Tu maîtrises cette notion. Continue comme ça !</p>
+          </div>
+        </header>
+
+        <div class="feedback-answers">
+          <div class="feedback-answer feedback-answer--selected" id="feedbackSelectedWrap">
+            <span class="feedback-answer-label">TA RÉPONSE</span>
+            <p id="feedbackSelectedAnswer">—</p>
+          </div>
+          <div class="feedback-answer feedback-answer--correct">
+            <span class="feedback-answer-label">LA BONNE RÉPONSE</span>
+            <p id="feedbackCorrectAnswer">—</p>
+          </div>
+        </div>
+
+        <div class="feedback-explanations">
+          <div class="explanation-panel">
+            <div class="explanation-head">
+              <span class="explanation-mark">FR</span>
+              <span>EXPLICATION</span>
+            </div>
+            <p id="feedbackExplanation"></p>
+          </div>
+          <div class="explanation-panel explanation-panel--arabic" lang="ar" dir="rtl">
+            <div class="explanation-head">
+              <span class="explanation-mark">AR</span>
+              <span>الشرح</span>
+            </div>
+            <p id="feedbackArabicExplanation"></p>
+          </div>
+        </div>
+
+        <footer class="feedback-footer">
+          <span class="feedback-note">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-spark"></use>
+            </svg>
+            Chaque réponse est une occasion d'apprendre.
+          </span>
+          <button class="btn btn-primary continue-btn" id="continueBtn" type="button">
+            <span>CONTINUER</span>
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-arrow"></use>
+            </svg>
+          </button>
+        </footer>
+      </article>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div
+      class="modal confirm-modal"
+      id="confirmModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmTitle"
+      hidden
+    >
+      <div class="modal-backdrop"></div>
+      <div class="confirm-card" id="confirmCard">
+        <span class="confirm-icon" id="confirmIcon">
+          <svg class="icon" viewBox="0 0 24 24">
+            <use href="#icon-alert"></use>
+          </svg>
+        </span>
+        <span class="confirm-kicker" id="confirmKicker">CONFIRMATION</span>
+        <h2 id="confirmTitle">Confirmer cette action ?</h2>
+        <p id="confirmMessage"></p>
+        <div class="confirm-actions">
+          <button class="btn btn-ghost" id="confirmCancel" type="button">
+            ANNULER
+          </button>
+          <button class="btn btn-danger" id="confirmAccept" type="button">
+            CONFIRMER
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BILAN DE SESSION -->
+    <div class="drawer-backdrop" id="sessionBackdrop" hidden></div>
+    <aside
+      class="session-drawer"
+      id="sessionDrawer"
+      aria-labelledby="sessionDrawerTitle"
+      aria-hidden="true"
+      hidden
+    >
+      <header class="drawer-head">
+        <div>
+          <span class="eyebrow">SESSION LIVE</span>
+          <h2 id="sessionDrawerTitle">Bilan de session</h2>
+        </div>
+        <button class="icon-btn" id="sessionClose" type="button" aria-label="Fermer le bilan">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
+        </button>
+      </header>
+
+      <div class="drawer-stats">
+        <div class="drawer-stat">
+          <strong id="drawerRemaining">29</strong>
+          <span>restants</span>
+        </div>
+        <div class="drawer-stat drawer-stat--success">
+          <strong id="drawerParticipants">0</strong>
+          <span>participants</span>
+        </div>
+        <div class="drawer-stat drawer-stat--absent">
+          <strong id="drawerAbsents">0</strong>
+          <span>absents</span>
+        </div>
+        <div class="drawer-stat drawer-stat--blue">
+          <strong id="drawerQuestions">0/29</strong>
+          <span>questions</span>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-head">
+          <span class="list-badge list-badge--success">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-check"></use>
+            </svg>
+          </span>
+          <h3>Participants</h3>
+          <span id="drawerParticipantsCount">0</span>
+        </div>
+        <div class="name-chips name-chips--drawer" id="drawerParticipantsList"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-head">
+          <span class="list-badge list-badge--muted">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-user-x"></use>
+            </svg>
+          </span>
+          <h3>Absents</h3>
+          <span id="drawerAbsentsCount">0</span>
+        </div>
+        <div class="name-chips name-chips--absent name-chips--drawer" id="drawerAbsentsList"></div>
+      </div>
+
+      <div class="drawer-progress">
+        <div class="drawer-progress-head">
+          <span>Questions utilisées</span>
+          <strong id="drawerProgressLabel">0 / 29</strong>
+        </div>
+        <div class="progress-track">
+          <span id="drawerProgressFill" style="width: 0%"></span>
+        </div>
+      </div>
+
+      <p class="drawer-note">
+        Les élèves absents sont exclus du tirage et ne consomment aucune
+        question.
+      </p>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span class="toast-icon" id="toastIcon">
+        <svg class="icon" viewBox="0 0 24 24">
+          <use href="#icon-check"></use>
+        </svg>
+      </span>
+      <span id="toastText"></span>
+    </div>
+
+    <div class="sr-only" id="liveAnnouncer" aria-live="polite" aria-atomic="true"></div>
+    <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  </body>
+</html>
